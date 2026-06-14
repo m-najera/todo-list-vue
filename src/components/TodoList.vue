@@ -1,27 +1,30 @@
 <script setup lang="ts">
+import { useTodoListStore } from '@/stores/todoList'
 import TodoItem from './TodoItem.vue'
+import { storeToRefs } from 'pinia'
+import AddTodoItem from './AddTodoItem.vue'
 
-const items = Array.from({ length: 15 }).map((_, i) => ({
-  color: '#' + Math.floor(Math.random() * 1000),
-  count: i + 2,
-  id: String(i),
-  title: 'Example ' + (i + 1),
-}))
+const store = useTodoListStore()
+const { lists, isAdding } = storeToRefs(store)
 </script>
 <template>
-  <div>
+  <section>
     <h2 class="green">Lists</h2>
     <div class="list">
+      <div v-if="isAdding">
+        <AddTodoItem />
+      </div>
       <TodoItem
-        v-for="item in items"
+        v-for="item in lists"
         :key="item.id"
         :color="item.color"
-        :count="item.count"
-        :title="item.title"
+        :tasks="item.tasks"
+        :title="item.name"
         :id="item.id"
       />
     </div>
-  </div>
+  </section>
+  <button class="float" @click="store.setIsAdding(true)">+</button>
 </template>
 
 <style scoped>
@@ -32,5 +35,15 @@ const items = Array.from({ length: 15 }).map((_, i) => ({
   overflow: scroll;
   gap: 0.5rem;
   padding-right: 1rem;
+}
+.float {
+  position: absolute;
+  bottom: 30px;
+  left: 40px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 20px;
+  text-align: center;
 }
 </style>

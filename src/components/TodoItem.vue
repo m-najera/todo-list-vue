@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import type { Task } from '@/types/Task.type'
+
 defineProps<{
   id: string
   title: string
-  count: number
+  tasks: Task[]
   color: string
 }>()
 </script>
+
 <template>
   <RouterLink class="item" :to="'/' + id">
     <div class="circle" :style="'background-color:' + color"></div>
@@ -13,7 +16,7 @@ defineProps<{
       <h3>
         {{ title }}
       </h3>
-      <h4>{{ count }} items</h4>
+      <h4>{{ tasks?.length }} tasks</h4>
     </div>
   </RouterLink>
 </template>

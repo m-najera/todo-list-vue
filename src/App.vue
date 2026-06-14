@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import { useTodoListStore } from './stores/todoList'
+
+const store = useTodoListStore()
+store.getLists()
 </script>
 
 <template>

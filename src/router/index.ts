@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import TodoView from '../views/TodoView.vue'
 import TodoDetailsView from '@/views/TodoDetailsView.vue'
+import { useTodoListStore } from '@/stores/todoList'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -13,6 +14,7 @@ const router = createRouter({
         {
           path: ':id',
           name: 'todoDetails',
+          props: { id: ':id' },
           component: TodoDetailsView,
         },
       ],
@@ -26,6 +28,11 @@ const router = createRouter({
       component: () => import('../views/AboutView.vue'),
     },
   ],
+})
+
+router.afterEach((to, _from) => {
+  const store = useTodoListStore()
+  store.setActiveList(to.params.id)
 })
 
 export default router
