@@ -11,6 +11,7 @@ store.getLists()
     <div class="wrapper">
       <nav>
         <RouterLink to="/">Todo Lists</RouterLink>
+        <RouterLink to="/live-list">Live List</RouterLink>
         <RouterLink to="/about">About</RouterLink>
       </nav>
     </div>

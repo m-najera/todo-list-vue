@@ -32,14 +32,13 @@ const { lists, isAdding } = storeToRefs(store)
   display: flex;
   flex-direction: column;
   height: calc(100vh - 150px);
-  overflow: scroll;
+  overflow: auto;
   gap: 0.5rem;
   padding-right: 1rem;
 }
 .float {
   position: absolute;
   bottom: 30px;
-  left: 40px;
   width: 50px;
   height: 50px;
   border-radius: 50%;

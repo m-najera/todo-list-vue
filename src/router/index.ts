@@ -20,6 +20,11 @@ const router = createRouter({
       ],
     },
     {
+      path: '/live-list',
+      name: 'live list',
+      component: () => import('../views/LiveListView.vue'),
+    },
+    {
       path: '/about',
       name: 'about',
       // route level code-splitting
