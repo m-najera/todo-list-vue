@@ -37,7 +37,7 @@ const router = createRouter({
 
 router.afterEach((to, _from) => {
   const store = useTodoListStore()
-  store.setActiveList(to.params.id)
+  store.setActiveList(to.params.id as string)
 })
 
 export default router

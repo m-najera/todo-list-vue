@@ -1,6 +1,6 @@
 import type { List, UpdateListParams } from '@/types/List.type'
 import axios from 'axios'
-import { defineStore } from 'pinia'
+import { defineStore, type _GettersTree } from 'pinia'
 
 interface Store {
   lists: List[]
@@ -20,8 +20,8 @@ interface Actions {
   setIsAdding: (state: boolean) => void
 }
 
-interface Getters {
-  activeList: () => List
+interface Getters extends _GettersTree<Store> {
+  activeList: (state: Store) => List | undefined
 }
 
 const BASE_URL = import.meta.env.VITE_BASE_URL
@@ -92,7 +92,7 @@ export const useTodoListStore = defineStore<string, Store, Getters, Actions>('to
   },
   getters: {
     activeList(state: Store) {
-      const currentList = this.lists.find((l) => l.id === state.activeListId)
+      const currentList = state.lists.find((l) => l.id === state.activeListId)
       return currentList
     },
   },
